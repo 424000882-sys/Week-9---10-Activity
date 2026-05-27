@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luke Arellano // Task Planner Node</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Studio Luke</div>
+        <nav class="flex-nav">
+            <a href="index.html" class="nav-link">Biography</a>
+            <a href="contact.html" class="nav-link">Connect Uplink</a>
+            <a href="todo.html" class="nav-link active">Task Planner</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="form-card">
+            <div class="form-header">
+                <h2>Dynamic Engine Agenda Hub</h2>
+                <p>Organize execution tasks, manage runtime priorities, and toggle completion tracks dynamically using client-side DOM manipulation parameters.</p>
+            </div>
+
+            <form id="todoForm" class="cozy-form" novalidate>
+                <div class="form-group">
+                    <label for="taskInput">New Task Parameter Entry:</label>
+                    <input type="text" id="taskInput" placeholder="e.g., Audit firewall security architecture logs..." autocomplete="off" required>
+                </div>
+                <button type="submit" class="btn-submit">Append To Agenda</button>
+            </form>
+
+            <div class="task-container" style="margin-top: 3rem;">
+                <h3 class="agenda-title">Active Operational Logs</h3>
+                <ul id="taskList" class="todo-list"></ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Studio Luke. Engineered using modern CSS layout systems.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            'use strict';
+
+            const todoForm = document.getElementById('todoForm');
+            const taskInput = document.getElementById('taskInput');
+            const taskList = document.getElementById('taskList');
+
+            if (todoForm && taskInput && taskList) {
+                todoForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+
+                    const taskValue = taskInput.value.trim();
+                    if (!taskValue) return;
+
+                    const listItem = document.createElement('li');
+                    listItem.className = 'todo-item';
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'todo-text-span';
+                    textSpan.textContent = taskValue;
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'todo-dismiss-btn';
+                    removeBtn.textContent = 'Dismiss';
+                    removeBtn.type = 'button';
+
+                    textSpan.addEventListener('click', () => {
+                        if (textSpan.classList.contains('completed')) {
+                            textSpan.classList.remove('completed');
+                            listItem.classList.remove('dimmed');
+                        } else {
+                            textSpan.classList.add('completed');
+                            listItem.classList.add('dimmed');
+                        }
+                    });
+
+                    removeBtn.addEventListener('click', () => {
+                        taskList.removeChild(listItem);
+                    });
+
+                    listItem.appendChild(textSpan);
+                    listItem.appendChild(removeBtn);
+                    taskList.appendChild(listItem);
+
+                    todoForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

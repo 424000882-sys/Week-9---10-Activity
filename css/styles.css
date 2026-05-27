@@ -1,0 +1,344 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-slate: #0b0b0d;
+    --bg-panel: #121215;
+    --border-grid: #222227;
+    --text-bright: #f1f1f4;
+    --text-muted: #8a8a93;
+    --accent-cyan: #00ffcc;
+}
+
+body {
+    background-color: var(--bg-slate);
+    color: var(--text-bright);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    padding-top: 100px;
+}
+
+.main-header {
+    background-color: rgba(11, 11, 13, 0.95);
+    border-bottom: 1px solid var(--border-grid);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+.logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-bright);
+}
+
+.flex-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-bright);
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-grid);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.bio-layout {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-grid);
+    padding: 50px;
+    margin-bottom: 40px;
+}
+
+.sub-tag {
+    color: var(--accent-cyan);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.bio-text h2 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.bio-text p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    max-width: 850px;
+}
+
+.hobbies-section {
+    padding: 40px 0;
+}
+
+.section-title {
+    margin-bottom: 40px;
+    border-left: 2px solid var(--accent-cyan);
+    padding-left: 20px;
+}
+
+.section-title h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.section-title p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.hobby-box {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-grid);
+    padding: 30px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hobby-box:hover {
+    transform: translateY(-4px);
+    border-color: var(--text-muted);
+}
+
+.hobby-num {
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hobby-box h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+}
+
+.hobby-box p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.form-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-grid);
+    padding: 50px;
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+.form-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+}
+
+.cozy-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-bright);
+    font-weight: 600;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    background-color: var(--bg-slate);
+    border: 1px solid var(--border-grid);
+    color: var(--text-bright);
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--text-muted);
+}
+
+.btn-submit {
+    background-color: var(--text-bright);
+    color: var(--bg-slate);
+    border: none;
+    padding: 15px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+.main-footer {
+    border-top: 1px solid var(--border-grid);
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+.main-footer p {
+    color: #44444a;
+    font-size: 0.8rem;
+}
+
+.agenda-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-bright);
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-grid);
+    padding-bottom: 0.5rem;
+}
+
+.todo-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-slate);
+    border: 1px solid var(--border-grid);
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    animation: slideInNode 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.todo-item:hover {
+    border-color: var(--text-muted);
+}
+
+.todo-text-span {
+    color: var(--text-bright);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    padding-right: 15px;
+    word-break: break-word;
+}
+
+.todo-text-span.completed {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.todo-item.dimmed {
+    opacity: 0.5;
+}
+
+.todo-dismiss-btn {
+    background-color: transparent;
+    color: #ff5555;
+    border: none;
+    font-family: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.todo-dismiss-btn:hover {
+    color: #ff3333;
+}
+
+@keyframes slideInNode {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: 20px;
+    }
+    .bio-layout, .form-card {
+        padding: 30px;
+    }
+    .bio-text h2 {
+        font-size: 1.8rem;
+    }
+    .hobbies-grid {
+        grid-template-columns: 1fr;
+    }
+}
